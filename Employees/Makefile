@@ -1,0 +1,41 @@
+# @file Makefile
+# @author Jose Jaime
+# @date 2026-02-17
+# @brief Practice writing Makefiles for a given project
+# Makefile for compiling a small inheritance project for employees
+
+# Compiler
+CC = g++
+
+# Target Executable Name
+TARGET = employee
+
+# Compile with all errors and warnings
+CFLAGS = -c -Wall -Wextra
+
+# Default Target
+all: $(TARGET)
+
+# Link all object files into the final executable
+$(TARGET): main.o Employee.o Supervisor.o Officer.o
+	$(CC) -o $(TARGET) main.o Employee.o Supervisor.o Officer.o
+
+# Compile main.cpp into main.o
+main.o: main.cpp Employee.h Supervisor.h Officer.h
+	$(CC) $(CFLAGS) main.cpp
+
+# Compile Employee.cpp into Employee.o
+Employee.o: Employee.cpp Employee.h
+	$(CC) $(CFLAGS) Employee.cpp
+
+# Compile Supervisor.cpp into Supervisor.o
+Supervisor.o: Supervisor.cpp Supervisor.h Employee.h
+	$(CC) $(CFLAGS) Supervisor.cpp
+
+# Compile Officer.cpp into Officer.o
+Officer.o: Officer.cpp Officer.h Employee.h
+	$(CC) $(CFLAGS) Officer.cpp
+
+# Clean up compiled files
+clean:
+	$(RM) $(TARGET) *.o *~
